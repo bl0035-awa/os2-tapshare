@@ -42,6 +42,17 @@ final class OneHopT4t {
     private static final byte[] SELECT_MI_NDEF = {
             0x00, (byte) 0xA4, 0x00, 0x0C, 0x02, (byte) 0xE1, 0x05
     };
+    private static final byte[] SELECT_PRIVATE_AID = {
+            0x00, (byte) 0xA4, 0x04, 0x00, 0x0F,
+            (byte) 0xF0, 0x78, 0x69, 0x61, 0x6F, 0x6D, 0x69, 0x2E,
+            0x63, 0x6F, 0x6D, 0x2F, 0x74, 0x61, 0x70
+    };
+    private static final byte[] VERIFY_TX_OK = {
+            0x00, 0x20, 0x00, 0x00, 0x01, 0x00
+    };
+    private static final byte[] VERIFY_TX_FAIL = {
+            0x00, 0x20, 0x00, 0x00, 0x01, 0x01
+    };
     private static final String MI_TOUCH_TAP_TOP_TYPE =
             "com.xiaomi.mi_connect_service:tap_top";
 
@@ -105,6 +116,130 @@ final class OneHopT4t {
                 iso.close();
             } catch (Throwable ignored) {
             }
+        }
+    }
+
+    /**
+     * Reader-side send path for an idle OS3 phone.
+     *
+     * An OS3 phone that is not currently sending exposes an idle MiTouch card
+     * whose NDEF only contains the tap_top external record. While K50 has an
+     * active TapShare send session, we complete the private-AID exchange:
+     * write our external+URL NDEF, read back OS3's URL, then verify. OS3's card
+     * side then notifies its MiConnect, and we notify K50's MiConnect in reader
+     * mode so its active send session can connect.
+     */
+    static Outcome handshakeSenderIdle(Tag tag, String localUrl) {
+        if (localUrl == null || localUrl.isEmpty()) {
+            return new Outcome(null, false, "local oneHop URL unavailable");
+        }
+        IsoDep iso = IsoDep.get(tag);
+        if (iso == null) {
+            return new Outcome(null, false, "tag has no IsoDep");
+        }
+        byte[] localNdef;
+        try {
+            localNdef = buildExternalUrlNdef(localUrl);
+        } catch (Throwable t) {
+            return new Outcome(null, false, "cannot build local sender NDEF: " + t);
+        }
+        try {
+            iso.setTimeout(3000);
+            iso.connect();
+            return handshakeSenderIdle(iso, localNdef);
+        } catch (Throwable t) {
+            Log.w(TAG, "sender idle T4T failed", t);
+            return new Outcome(null, false, t.toString());
+        } finally {
+            try {
+                iso.close();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static byte[] buildExternalUrlNdef(String localUrl) throws Exception {
+        byte[] payload = {
+                0x00, 0x01, 0x01,
+                0x01, 0x01, 0x01,
+                0x02, 0x01, 0x00
+        };
+        NdefRecord external = NdefRecord.createExternal(
+                "com.xiaomi.mi_connect_service", "tap_top", payload);
+        NdefRecord link = NdefRecord.createUri(localUrl);
+        return new NdefMessage(new NdefRecord[] {external, link}).toByteArray();
+    }
+
+    private static Outcome handshakeSenderIdle(IsoDep iso, byte[] localNdef)
+            throws IOException {
+        byte[] resp = transceive(iso, SELECT_AID, "SENDER_SELECT_AID");
+        if (!isOk(resp)) {
+            resp = transceive(iso, PROP_SELECT_AID, "SENDER_PROP_SELECT_AID");
+        }
+        if (!isOk(resp)) {
+            return new Outcome(null, false, "sender AID select failed");
+        }
+        requireOk(iso, SELECT_CC, "SENDER_SELECT_CC");
+        requireOk(iso, READ_CC, "SENDER_READ_CC");
+        NdefMessage initial = readNdef(iso);
+        int targetType = getMiTouchTargetType(initial);
+        Log.i(TAG, "sender idle initial targetType=" + targetType
+                + " miTouch=" + hasMiTouchExternal(initial));
+
+        requireOk(iso, SELECT_PRIVATE_AID, "SELECT_PRIVATE_AID");
+        int localLen = localNdef.length;
+        byte[] writeLen = {
+                0x00, (byte) 0xD6, 0x00, 0x00, 0x02,
+                (byte) ((localLen >> 8) & 0xFF), (byte) (localLen & 0xFF)
+        };
+        requireOk(iso, writeLen, "WRITE_PRIVATE_LEN");
+
+        int offset = 2;
+        int sent = 0;
+        while (sent < localLen) {
+            int chunk = Math.min(localLen - sent, 248);
+            byte[] cmd = new byte[5 + chunk];
+            cmd[0] = 0x00;
+            cmd[1] = (byte) 0xD6;
+            cmd[2] = (byte) ((offset >> 8) & 0xFF);
+            cmd[3] = (byte) (offset & 0xFF);
+            cmd[4] = (byte) chunk;
+            System.arraycopy(localNdef, sent, cmd, 5, chunk);
+            requireOk(iso, cmd, "WRITE_PRIVATE_DATA " + offset);
+            sent += chunk;
+            offset += chunk;
+        }
+
+        String remoteUrl = null;
+        try {
+            NdefMessage after = readNdefCurrent(iso);
+            remoteUrl = findOneHopUrl(after);
+            Log.i(TAG, "sender idle remote URL after write=" + remoteUrl);
+        } catch (Throwable t) {
+            Log.w(TAG, "sender idle read-back failed", t);
+        }
+
+        byte[] verify = transceive(iso,
+                remoteUrl != null ? VERIFY_TX_OK : VERIFY_TX_FAIL,
+                "VERIFY_SENDER_IDLE");
+        boolean verifyOk = isOk(verify);
+        Log.i(TAG, "sender idle verifyOk=" + verifyOk + " remoteUrl=" + remoteUrl);
+        return new Outcome(remoteUrl, verifyOk,
+                verifyOk ? "" : "verify failed: " + hex(verify));
+    }
+
+    private static NdefMessage readNdefCurrent(IsoDep iso) throws IOException {
+        byte[] lenBytes = readBinary(iso, 0, 2);
+        int remoteLen = ((lenBytes[0] & 0xFF) << 8) | (lenBytes[1] & 0xFF);
+        Log.i(TAG, "sender idle remote NDEF length=" + remoteLen);
+        if (remoteLen <= 0 || remoteLen > 4096) {
+            throw new IOException("bad remote NDEF length " + remoteLen);
+        }
+        byte[] remoteNdef = readBinary(iso, 2, remoteLen);
+        try {
+            return new NdefMessage(remoteNdef);
+        } catch (Throwable t) {
+            throw new IOException("parse remote NDEF failed: " + t);
         }
     }
 
@@ -186,7 +321,7 @@ final class OneHopT4t {
         int remaining = length;
         int pos = offset;
         while (remaining > 0) {
-            int chunk = Math.min(remaining, 255);
+            int chunk = Math.min(remaining, 251);
             byte[] cmd = {
                     0x00, (byte) 0xB0,
                     (byte) ((pos >> 8) & 0xFF), (byte) (pos & 0xFF),

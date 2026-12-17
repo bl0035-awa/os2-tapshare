@@ -4,6 +4,7 @@
         <item>com.miui.mishare.connectivity</item>
         <item>com.xiaomi.mi_connect_service</item>
         <item>com.milink.service</item>
+        <item>com.android.fileexplorer</item>
         <item>com.android.nfc</item>
     </string-array>
 </resources>

@@ -12,6 +12,7 @@
   - 小米互传 / Mi Connect / 设备互联版本；
   - 复现步骤、预期结果与实际结果。
 - 涉及 NFC 或贴贴分享时，请附上 `TapShareOS2`、`TapShareT4t`、`NfcDispatcher` 相关日志。
+- 发送/分享页问题请注明是否已启用“文件管理”作用域，并附上 `TapShareManager`、`TapShareFileWrapper` 日志。
 - 公开日志前请删除：设备序列号、设备 ID、advdata、账号、手机号、邮箱等隐私信息。
 - 不要上传小米官方 APK、framework JAR、firmware 或其他专有二进制文件。
 
