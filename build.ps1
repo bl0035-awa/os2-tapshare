@@ -6,7 +6,7 @@ $bt = Join-Path $sdk "build-tools\35.0.1"
 $androidJar = Join-Path $sdk "platforms\android-35\android.jar"
 $apiJar = Join-Path $kit "libs\xposed-api-82.jar"
 $build = Join-Path $kit "build"
-$outApk = Join-Path $kit "TapShareOS2-2.15.apk"
+$outApk = Join-Path $kit "TapShareOS2-2.16.apk"
 
 if (-not (Test-Path -LiteralPath $androidJar)) { throw "android.jar not found: $androidJar" }
 if (-not (Test-Path -LiteralPath $apiJar)) { throw "xposed api jar not found: $apiJar" }

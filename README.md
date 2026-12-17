@@ -66,6 +66,8 @@
 ## 安装
 
 1. 从 [Releases](https://github.com/bl0035-awa/os2-tapshare/releases/latest) 下载最新 APK 并安装。
+
+   > **2.16 包名变更**：`com.k50.tapshare` → `io.github.os2tapshare.tapshare`。如果已安装旧版，请先卸载旧包（`com.k50.tapshare`），安装新版后在 LSPosed 中启用新模块并重新勾选下面的 5 个作用域，然后重启。
 2. 在 LSPosed 中启用本模块，并勾选以下作用域：
    - 小米互传（`com.miui.mishare.connectivity`）
    - 小米互联通信服务（`com.xiaomi.mi_connect_service`）
@@ -115,12 +117,12 @@
    powershell -ExecutionPolicy Bypass -File .\build.ps1
    ```
 
-输出为 `TapShareOS2-2.15.apk`。构建脚本会在缺少 `debug.keystore` 时生成一个新密钥；其签名与 Release APK 不同，覆盖安装前需注意签名一致性。
+输出为 `TapShareOS2-2.16.apk`。构建脚本会在缺少 `debug.keystore` 时生成一个新密钥；其签名与 Release APK 不同，覆盖安装前需注意签名一致性。
 
 ## 仓库结构
 
 ```text
-src/main/java/com/k50/tapshare/   模块、NFC/T4T、分享页 Hook 与界面源码
+src/main/java/io/github/os2tapshare/tapshare/   模块、NFC/T4T、分享页 Hook 与界面源码
 src/main/res/                     Material 3 资源、图标、主题
 src/main/AndroidManifest.xml      模块声明与作用域
 build.ps1 / add_entries.py        无 Gradle 构建脚本

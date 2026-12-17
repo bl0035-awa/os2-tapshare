@@ -1,4 +1,4 @@
-package com.k50.tapshare;
+package io.github.os2tapshare.tapshare;
 
 import android.content.Context;
 import android.content.res.Resources;
