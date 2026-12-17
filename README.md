@@ -1,12 +1,12 @@
 # OS2 贴贴分享（OS2 TapShare）
 
 > **测试机型**
-> - Redmi K50 ➡️ HyperOS 2.0.10.0 Android 14（Root）
+> - Redmi K50 ➡️ HyperOS 2.0.10.0 Android 14（越狱Root）
 > - Xiaomi 13 ➡️ HyperOS 3.0.310.0 Android 16（❌Root）
 
-在 **HyperOS 2 / Android 14** 上恢复 HyperOS 3 的“贴贴分享 / TapShare”能力：**接收端和发送端**。
+在 **HyperOS 2 / Android 14** 上使用 HyperOS 3 的“贴贴分享 / TapShare”能力：**接收端和发送端**。
 
-K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T 握手。另一台开启贴贴分享的 HyperOS 3 手机选中文件后，两台手机背部贴近即可接收文件。发送时，在文件管理选中文件并打开原生分享页，顶部会出现“可碰碰分享”提示，贴合已解锁的 OS3 手机即可发文件。
+不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T 握手。另一台开启贴贴分享的 HyperOS 3 手机选中文件后，两台手机背部贴近即可接收文件。发送时，在文件管理选中文件并打开原生分享页，顶部会出现“可碰碰分享”提示，贴合已解锁的 OS3 手机即可发文件。
 
 [![Latest release](https://img.shields.io/github/v/release/bl0035-awa/os2-tapshare)](https://github.com/bl0035-awa/os2-tapshare/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Android%2014%20%2F%20HyperOS%202-3DDC84)](https://github.com/bl0035-awa/os2-tapshare)
@@ -24,8 +24,8 @@ K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T �
 ## 当前功能
 
 - **双向贴贴分享**
-  - **接收（OS3 → K50）**：K50 无需停留在任何页面，后台完成 T4T 读取/回写，并通知 Mi Connect 的 `NfcRcvService`；小米互传接收文件。
-  - **发送（K50 → OS3）**：在 K50 文件管理中长按选中文件；NFC 服务以 reader-as-sender 方式读取 OS3 的闲置 MiTouch 卡片，完成 URL 交换并启动小米互传发送。发送等待期间自动暂停 K50 的 NFC 监听，结束后恢复。
+  - **接收（OS3 → OS2）**：OS2 无需停留在任何页面，后台完成 T4T 读取/回写，并通知 Mi Connect 的 `NfcRcvService`；小米互传接收文件。
+  - **发送（OS2 → OS3）**：在 OS2 文件管理中长按选中文件；NFC 服务以 reader-as-sender 方式读取 OS3 的闲置 MiTouch 卡片，完成 URL 交换并启动小米互传发送。发送等待期间自动暂停 OS2 的 NFC 监听，结束后恢复。
 - **原生分享页顶部提示**：在发送等待已激活、且文件管理打开的原生分享页位于前台时，屏幕顶部显示“可碰碰分享”胶囊；关闭分享页后自动消失。该提示由 Mi Connect 的系统悬浮窗实现，不替换原生分享 UI。
 - **MiTouch / T4T 握手**：读取 OS3 端的 oneHop URI，并向远端写入本机 oneHop URL；读取/写入失败会中止握手。
 - **本机 URL 捕获**：钩住 Mi Connect 的 `NfcHelper.saveLocalUrl`，实时把本机 oneHop URL 保存到系统设置；不包含固定测试设备回退。
@@ -48,11 +48,11 @@ K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T �
 - ⚠️ 顶部提示仅在 TapShare 等待被激活且原生分享页在前台时显示；其他应用的普通分享页不会自动获得发送回调。
 - ⚠️ 当前验证场景是文件管理；其他小米应用的 TapShare 发送未逐一测试。
 - 部分 OS3 发送端状态下只会发出 `tap_top` 外部记录而不是 oneHop URL；此时模块不会弹出标签选择器，但传输可能不会开始，重新长按选中文件后再试。
-- **实验性模块**：涉及系统 NFC 服务、文件管理和小米互传，使用前请自行评估风险并备份数据。
+- **🧪实验性模块**：涉及系统 NFC 服务、文件管理和小米互传，使用前请自行评估风险并备份数据。
 
 ## 测试环境
 
-- Redmi K50（rubens），HyperOS 2.0.10.0，Android 14（API 34），Root
+- Redmi K50（rubens），HyperOS 2.0.10.0，Android 14（API 34），越狱Root
 - 对照机：Xiaomi 13（fuxi），HyperOS 3.0.310.0，Android 16，未 Root
 - LSPosed 2.2.2（API 102），Zygisk Next 1.5.3
 - 组件版本：
@@ -78,15 +78,15 @@ K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T �
 5. **首次启用模块、新增文件管理作用域或更新钩子后**，重启手机最稳妥。仅更新界面时不影响已加载的钩子。
 6. 保持两台手机亮屏解锁，NFC、蓝牙和 WLAN 开启。
 
-### 接收（OS3 → K50）
+### 接收（OS3 → OS2）
 
 在 OS3 手机的文件管理中长按选中一个文件并停留在选中页，将两台手机背部贴合。K50 不需要打开本应用。
 
-### 发送（K50 → OS3）
+### 发送（OS2 → OS3）
 
-1. 在 K50 的文件管理中长按选中文件（底部出现选中工具栏）。
+1. 在 OS2 的文件管理中长按选中文件（底部出现选中工具栏）。
 2. 点“发送”，进入原生分享页；顶部出现“可碰碰分享”提示。
-3. 保持 Xiaomi 13 解锁并处于空闲页面（不要打开它自己的分享页），将两台手机背部贴合。
+3. 保持 OS3 解锁并处于空闲页面（不要打开它自己的分享页），将两台手机背部贴合。
 4. 发送完成后取消选择即可；等待超时或取消后 NFC 监听会自动恢复。
 
 也可以不打开分享页：选中文件后直接贴合发送（此路径在 2.10 已实测，2.15 仍保留）。
@@ -133,7 +133,7 @@ THIRD_PARTY_NOTICES.md            第三方声明
 
 - 感谢 LSPosed / Xposed 提供的模块框架；
 - 界面图标基于 Google Material Design Icons（Apache-2.0，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和 [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)）；
-- 本项目为非官方研究/互操作性项目，与小米无关，不包含小米专有 APK 或 framework JAR。
+- 本项目为非官方研究/互操作性项目，与小米科技有限责任公司无关，不包含小米专有 APK 或 framework JAR。
 
 ## 贡献
 
