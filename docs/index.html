@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS2 贴贴分享 · HyperOS 2 TapShare</title>
+  <meta name="description" content="在 HyperOS 2 / Android 14 上启用贴贴分享：OS3 到 K50 自动接收，K50 到 OS3 通过文件管理分享页贴合发送，并在原生分享页顶部显示“可碰碰分享”提示。">
+  <meta name="theme-color" content="#6354d9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OS2 贴贴分享 · HyperOS 2 TapShare">
+  <meta property="og:description" content="为 HyperOS 2 恢复贴贴分享的接收与发送；原生分享页顶部“可碰碰分享”提示。">
+  <meta property="og:url" content="https://bl0035-awa.github.io/os2-tapshare/">
+  <meta property="og:image" content="https://bl0035-awa.github.io/os2-tapshare/screenshots/share-hint.png">
+  <link rel="icon" href="screenshots/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="OS2 贴贴分享主页">
+      <img src="screenshots/icon.png" width="36" height="36" alt="">
+      <span>OS2 贴贴分享</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#install">安装</a>
+      <a href="#notes">限制</a>
+      <a class="nav-cta" href="https://github.com/bl0035-awa/os2-tapshare" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="pills" aria-label="项目标签">
+          <span class="pill">v2.15</span>
+          <span class="pill">LSPosed</span>
+          <span class="pill">K50 实机验证</span>
+        </div>
+        <h1>让 HyperOS 2<br>也用上<span>贴贴分享</span></h1>
+        <p class="lead">K50 无需打开应用即可自动接收；文件管理选中文件并打开原生分享页，顶部会出现“可碰碰分享”，贴合即可发送。</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/bl0035-awa/os2-tapshare/releases/latest">下载最新版本</a>
+          <a class="button button-ghost" href="https://github.com/bl0035-awa/os2-tapshare">查看源码</a>
+        </div>
+        <p class="hint">Android 14 · Redmi K50 / rubens 已验证 · 需启用文件管理作用域</p>
+      </div>
+      <div class="hero-visual">
+        <div class="phone">
+          <img src="screenshots/share-hint.png" alt="K50 文件管理原生分享页，顶部显示“可碰碰分享”提示">
+        </div>
+        <div class="float-card float-a"><span class="dot"></span>分享页顶部提示</div>
+        <div class="float-card float-b"><span class="dot"></span>发送已验证</div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="项目状态">
+      <div class="metric"><strong>双向</strong><span>接收 + 发送</span></div>
+      <div class="metric"><strong>60 s</strong><span>发送等待 · 自动恢复</span></div>
+      <div class="metric"><strong>5</strong><span>LSPosed 作用域</span></div>
+      <div class="metric"><strong>M3</strong><span>Material You</span></div>
+    </section>
+    <p class="proof">已在 Redmi K50（HyperOS 2）与 Xiaomi 13（HyperOS 3）实机验证：接收约 28 MB 文件；原生分享页发送 285,019 字节图片成功。</p>
+
+    <section id="features" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">FEATURES</p>
+        <h2>不只接收，也能发送</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-index">01</span>
+          <h3>双向贴贴分享</h3>
+          <p>OS3 → K50 全局自动接收；K50 → OS3 在文件管理中选中文件后贴合发送。</p>
+        </article>
+        <article class="card">
+          <span class="card-index">02</span>
+          <h3>“可碰碰分享”提示</h3>
+          <p>原生分享页位于前台且 TapShare 发送等待生效时显示；关闭分享页后自动消失。</p>
+        </article>
+        <article class="card">
+          <span class="card-index">03</span>
+          <h3>自动管理 NFC 监听</h3>
+          <p>发送等待期间暂停 K50 的 NFC 监听，等待结束或取消后恢复；屏蔽交通卡快捷卡弹窗。</p>
+        </article>
+        <article class="card">
+          <span class="card-index">04</span>
+          <h3>原生分享页也能发送</h3>
+          <p>保留文件管理的 TapShare 发送回调，并缓存分享 Intent 的 URI，避免打开分享页后选区数据丢失。</p>
+        </article>
+        <article class="card">
+          <span class="card-index">05</span>
+          <h3>MiTouch / T4T</h3>
+          <p>后台完成 OneHop URL 交换并转发给 Mi Connect，不需要打开模块应用。</p>
+        </article>
+        <article class="card">
+          <span class="card-index">06</span>
+          <h3>Material 3 界面</h3>
+          <p>跟随系统、深浅色，以及 Material You 动态取色 / 经典 M3 配色方案。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="section install">
+      <div class="section-heading">
+        <p class="eyebrow">INSTALL</p>
+        <h2>5 个作用域，勾选后重启</h2>
+      </div>
+      <div class="install-grid">
+        <div class="install-copy">
+          <ol class="steps">
+            <li>
+              <div><strong>下载并安装 APK</strong><span>从 GitHub Releases 获取最新版本，签名与 v2.2 相同。</span></div>
+            </li>
+            <li>
+              <div><strong>在 LSPosed 中启用模块并勾选作用域</strong><span>下面 5 个作用域都需要开启。</span></div>
+            </li>
+            <li>
+              <div><strong>重启手机</strong><span>保持两台手机亮屏解锁，NFC、蓝牙和 WLAN 开启。</span></div>
+            </li>
+          </ol>
+          <div class="scope-list" aria-label="需要的 LSPosed 作用域">
+            <span class="scope">小米互传</span>
+            <span class="scope">小米互联通信服务</span>
+            <span class="scope">设备互联</span>
+            <span class="scope scope-emphasis">文件管理</span>
+            <span class="scope">NFC 服务</span>
+          </div>
+          <p class="fineprint">不需要“系统框架”作用域。文件管理作用域是原生分享页发送和顶部提示正常工作的前提。</p>
+        </div>
+        <aside class="send-card">
+          <p class="eyebrow">SEND IN SHARE SHEET</p>
+          <h3>在原生分享页发送</h3>
+          <ol>
+            <li>K50 文件管理长按选中文件</li>
+            <li>点“发送”进入原生分享页</li>
+            <li>顶部出现“可碰碰分享”</li>
+            <li>与解锁的 Xiaomi 13 背部贴合</li>
+          </ol>
+          <p class="fineprint">Xiaomi 13 保持解锁、空闲，不要打开它自己的分享页。也可以选中文件后不打开分享页，直接贴合发送。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="notes" class="section notes">
+      <div class="section-heading">
+        <p class="eyebrow">NOTES</p>
+        <h2>已知限制</h2>
+      </div>
+      <ul class="limits">
+        <li>OS3 原版系统分享面板是 Android 16 系统组件，未移植到 Android 14；当前保留 OS2 原生分享页，并在顶部叠加“可碰碰分享”提示。</li>
+        <li>分享页发送依赖文件管理 8.2.3.2 的 TapShare 生命周期；升级系统组件后可能需要适配。</li>
+        <li>顶部提示只在 TapShare 发送等待激活且原生分享页在前台时出现；其他应用普通分享页未逐一验证。</li>
+        <li>等待期约 60 秒。模块涉及 NFC、文件管理与小米互传，属于实验性项目；请先备份数据并自行评估风险。</li>
+        <li>本仓库不包含小米专有 APK 或 framework JAR；本项目非小米官方项目。</li>
+      </ul>
+      <p class="fineprint">更多细节、构建方式与更新说明请阅读仓库的 <a href="https://github.com/bl0035-awa/os2-tapshare#readme">README</a>。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>OS2 TapShare · <a href="https://github.com/bl0035-awa/os2-tapshare">GitHub</a> · <a href="https://github.com/bl0035-awa/os2-tapshare/releases">Releases</a> · <a href="https://github.com/bl0035-awa/os2-tapshare/issues">Issues</a> · <a href="https://github.com/bl0035-awa/os2-tapshare/blob/main/LICENSE">GPL-3.0</a></p>
+    <p>非官方研究 / 互操作性项目，与小米、LSPosed 无隶属关系。</p>
+  </footer>
+</body>
+</html>

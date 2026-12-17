@@ -7,6 +7,7 @@ K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T �
 [![Latest release](https://img.shields.io/github/v/release/bl0035-awa/os2-tapshare)](https://github.com/bl0035-awa/os2-tapshare/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Android%2014%20%2F%20HyperOS%202-3DDC84)](https://github.com/bl0035-awa/os2-tapshare)
 [![LSPosed](https://img.shields.io/badge/LSPosed-API%20102-blue)](https://github.com/bl0035-awa/os2-tapshare)
+[![Website](https://img.shields.io/badge/website-GitHub%20Pages-6354d9)](https://bl0035-awa.github.io/os2-tapshare/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 <p align="center">
