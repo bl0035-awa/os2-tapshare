@@ -124,9 +124,11 @@ final class FileManagerTapShareKeepAlive {
                                         if (arg instanceof Activity) {
                                             Activity activity = (Activity) arg;
                                             Context context = activity.getApplicationContext();
-                                            if (context != null) {
-                                                appContext = context;
+                                            if (context == null) {
+                                                context = activity;
                                             }
+                                            appContext = context;
+                                            armSenderWait(context);
                                             break;
                                         }
                                     }
@@ -355,6 +357,28 @@ final class FileManagerTapShareKeepAlive {
             return Long.parseLong(value);
         } catch (Throwable t) {
             return 0L;
+        }
+    }
+
+    /**
+     * FileManager registers the TapShare send callback before its service binding
+     * completes. If the native share sheet is opened in that gap, the callback can
+     * be unregistered before MiConnect writes tapshare_sender_until, so the first
+     * touch is treated as a receive task. Pre-arm the send window here, while
+     * FileManager has WRITE_SETTINGS, so the unregister hook keeps the callback.
+     */
+    private static void armSenderWait(Context context) {
+        try {
+            long desired = System.currentTimeMillis() + 60_000L;
+            if (desired > readSenderUntil(context)) {
+                boolean ok = Settings.System.putString(
+                        context.getContentResolver(),
+                        SETTING_SENDER_UNTIL,
+                        Long.toString(desired));
+                Log.i(TAG, "file manager TapShare pre-armed send wait ok=" + ok);
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "file manager TapShare pre-arm failed", t);
         }
     }
 

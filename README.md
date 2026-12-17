@@ -117,7 +117,7 @@
    powershell -ExecutionPolicy Bypass -File .\build.ps1
    ```
 
-输出为 `TapShareOS2-2.16.apk`。构建脚本会在缺少 `debug.keystore` 时生成一个新密钥；其签名与 Release APK 不同，覆盖安装前需注意签名一致性。
+输出为 `TapShareOS2-2.17.apk`。构建脚本会在缺少 `debug.keystore` 时生成一个新密钥；其签名与 Release APK 不同，覆盖安装前需注意签名一致性。
 
 ## 仓库结构
 
