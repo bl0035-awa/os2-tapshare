@@ -1,0 +1,14 @@
+# Build outputs
+build/
+*.apk
+*.apk.idsig
+*.keystore
+*.jks
+
+# Local-only build dependency (see libs/README.md)
+libs/*.jar
+
+# IDE / tooling
+.idea/
+.vscode/
+*.iml

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="xposed_scope">
+        <item>com.miui.mishare.connectivity</item>
+        <item>com.xiaomi.mi_connect_service</item>
+        <item>com.milink.service</item>
+        <item>com.android.nfc</item>
+    </string-array>
+</resources>

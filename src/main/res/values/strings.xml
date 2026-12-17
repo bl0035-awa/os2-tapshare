@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OS2贴贴分享</string>
+    <string name="module_desc">为 HyperOS 2 解锁 HyperOS 3 贴贴分享（需小米互传 4.13.8+ 与 Mi Connect 5.0+）</string>
+</resources>
