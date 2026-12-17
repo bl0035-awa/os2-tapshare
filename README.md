@@ -7,7 +7,7 @@ K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T �
 [![Latest release](https://img.shields.io/github/v/release/bl0035-awa/os2-tapshare)](https://github.com/bl0035-awa/os2-tapshare/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Android%2014%20%2F%20HyperOS%202-3DDC84)](https://github.com/bl0035-awa/os2-tapshare)
 [![LSPosed](https://img.shields.io/badge/LSPosed-API%20102-blue)](https://github.com/bl0035-awa/os2-tapshare)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 <p align="center">
   <img src="docs/screenshots/main-light.png" width="250" alt="Material 3 light">
@@ -105,8 +105,14 @@ THIRD_PARTY_NOTICES.md            第三方声明
 - 界面图标基于 Google Material Design Icons（Apache-2.0，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和 [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)）；
 - 本项目为非官方研究/互操作性项目，与小米无关，不包含小米专有 APK 或 framework JAR。
 
+## 贡献
+
+欢迎提交 Issue 与 Pull Request；参与前请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
 ## License
 
-本项目源码采用 **MIT License** 开源，详见 [`LICENSE`](LICENSE)。
+本项目源码采用 **GNU General Public License v3.0（GPLv3 / GPL-3.0-only）** 开源，详见 [`LICENSE`](LICENSE)。Copyright (C) 2026 bl0035-awa。
+
+> 历史说明：`v2.2` 标签及其之前的提交曾以 MIT License 发布；从当前 `main` 起，项目源码改为 GPLv3。此前已按 MIT 获取的副本仍可按 MIT 使用。
 
 Material Design Icons 与构建依赖各自保留原许可，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和 [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)。

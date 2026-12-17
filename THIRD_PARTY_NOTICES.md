@@ -1,8 +1,8 @@
 # Third-party notices
 
-The project source itself is licensed under the MIT License; see
-[`LICENSE`](LICENSE). The components below remain under their respective
-licenses.
+The project source itself is licensed under the GNU General Public License
+v3.0 (GPL-3.0-only); see [`LICENSE`](LICENSE). The components below remain under
+their respective licenses.
 
 ## Material Design Icons
 
