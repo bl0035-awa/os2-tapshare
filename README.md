@@ -1,5 +1,9 @@
 # OS2 贴贴分享（OS2 TapShare）
 
+> **测试机型**
+> - Redmi K50 ➡️ HyperOS 2.0.10.0 Android 14（Root）
+> - Xiaomi 13 ➡️ HyperOS 3.0.310.0 Android 16（❌Root）
+
 在 **HyperOS 2 / Android 14** 上恢复 HyperOS 3 的“贴贴分享 / TapShare”能力：**接收端和发送端**。
 
 K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T 握手。另一台开启贴贴分享的 HyperOS 3 手机选中文件后，两台手机背部贴近即可接收文件。发送时，在文件管理选中文件并打开原生分享页，顶部会出现“可碰碰分享”提示，贴合已解锁的 OS3 手机即可发文件。
@@ -48,8 +52,8 @@ K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T �
 
 ## 测试环境
 
-- Redmi K50（rubens），HyperOS 2.0.10.0.ULNCNXM，Android 14（API 34）
-- 对照机：Xiaomi 13（fuxi），Android 16 / HyperOS OS3.0
+- Redmi K50（rubens），HyperOS 2.0.10.0，Android 14（API 34），Root
+- 对照机：Xiaomi 13（fuxi），HyperOS 3.0.310.0，Android 16，未 Root
 - LSPosed 2.2.2（API 102），Zygisk Next 1.5.3
 - 组件版本：
   - 小米互传 `com.miui.mishare.connectivity` 4.13.13
