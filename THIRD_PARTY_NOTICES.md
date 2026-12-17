@@ -1,5 +1,9 @@
 # Third-party notices
 
+The project source itself is licensed under the MIT License; see
+[`LICENSE`](LICENSE). The components below remain under their respective
+licenses.
+
 ## Material Design Icons
 
 The vector icons in `src/main/res/drawable/ic_*.xml` (and the share glyph in

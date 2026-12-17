@@ -7,6 +7,7 @@ K50 不需要打开本应用；NFC 服务钩子会在后台完成 MiTouch/T4T �
 [![Latest release](https://img.shields.io/github/v/release/bl0035-awa/os2-tapshare)](https://github.com/bl0035-awa/os2-tapshare/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Android%2014%20%2F%20HyperOS%202-3DDC84)](https://github.com/bl0035-awa/os2-tapshare)
 [![LSPosed](https://img.shields.io/badge/LSPosed-API%20102-blue)](https://github.com/bl0035-awa/os2-tapshare)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <p align="center">
   <img src="docs/screenshots/main-light.png" width="250" alt="Material 3 light">
@@ -106,4 +107,6 @@ THIRD_PARTY_NOTICES.md            第三方声明
 
 ## License
 
-本仓库目前未添加项目级 `LICENSE` 文件；如需以 MIT、GPLv3 等协议开源，请先在仓库中补充协议文件。第三方图标与构建依赖各自的许可信息见 `THIRD_PARTY_NOTICES.md`。
+本项目源码采用 **MIT License** 开源，详见 [`LICENSE`](LICENSE)。
+
+Material Design Icons 与构建依赖各自保留原许可，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和 [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)。
